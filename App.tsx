@@ -1,20 +1,40 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { createStackNavigator } from "@react-navigation/stack";
+import DeckScreen from "./src/screens/DeckScreen";
+import SummaryScreen from "./src/screens/SummaryScreen";
 
-export default function App() {
+export type RootStackParamList = {
+  Deck: undefined;
+  Summary: { results: { liked: any[]; disliked: any[] } };
+};
+
+const Stack = createStackNavigator<RootStackParamList>();
+
+const App = () => {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator
+        initialRouteName="Deck"
+        screenOptions={{
+          headerStyle: { backgroundColor: "#007bff" },
+          headerTintColor: "#fff",
+          headerTitleAlign: "center",
+        }}
+      >
+        <Stack.Screen
+          name="Deck"
+          component={DeckScreen}
+          options={{ title: "Swipe Deck" }}
+        />
+        <Stack.Screen
+          name="Summary"
+          component={SummaryScreen}
+          options={{ title: "Your Summary" }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
-}
+};
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default App;
